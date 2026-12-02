@@ -1,0 +1,154 @@
+project:
+  timezone: Asia/Kolkata
+  paths:
+    raw_dir: data/raw
+    interim_dir: data/interim
+    processed_dir: data/processed
+    reports_dir: data/reports
+    models_dir: models
+
+region:
+  state: Gujarat
+  markets:
+    - id: gj_dahod_veg_market_apmc
+      name: Dahod (Veg. Market) APMC
+      district: Dahod
+      lat: 22.83283
+      lon: 74.25986
+      coordinate_source: open-meteo-geocoding
+      verification_status: verified
+    - id: gj_surat_apmc
+      name: Surat APMC
+      district: Surat
+      lat: 21.19594
+      lon: 72.83023
+      coordinate_source: open-meteo-geocoding
+      verification_status: verified
+    - id: gj_kapadvanj_apmc
+      name: Kapadvanj APMC
+      district: Kheda
+      lat: 23.02302
+      lon: 73.07113
+      coordinate_source: open-meteo-geocoding
+      verification_status: verified
+    - id: gj_rajkot_veg_sub_yard_apmc
+      name: Rajkot (Veg.Sub Yard) APMC
+      district: Rajkot
+      lat: 22.29161
+      lon: 70.79322
+      coordinate_source: open-meteo-geocoding
+      verification_status: verified
+    - id: gj_mehsana_veg_apmc
+      name: Mehsana (Mehsana Veg) APMC
+      district: Mehsana
+      lat: 23.59864
+      lon: 72.38472
+      coordinate_source: open-meteo-geocoding
+      verification_status: verified
+    - id: gj_porbandar_apmc
+      name: Porbandar APMC
+      district: Porbandar
+      lat: 21.64219
+      lon: 69.60929
+      coordinate_source: open-meteo-geocoding
+      verification_status: verified
+    - id: gj_padra_apmc
+      name: Padra APMC
+      district: Vadodara
+      lat: 22.2398
+      lon: 73.08451
+      coordinate_source: open-meteo-geocoding
+      verification_status: verified
+    - id: gj_deesa_veg_yard_apmc
+      name: Deesa (Deesa Veg Yard) APMC
+      district: Banaskantha
+      lat: 24.25612
+      lon: 72.17928
+      coordinate_source: open-meteo-geocoding
+      verification_status: verified
+
+crops:
+  - name: Onion
+  - name: Potato
+  - name: Tomato
+
+ingestion:
+  source: huggingface_mandi
+  huggingface_repo: Devapriyaraja/mandi-india-daily-prices-2001-2026
+  data_gov_resource_id: 35985678-0d79-46b4-9ed6-6f13308a1d24
+  historical_start_date: "2023-01-01"
+  historical_end_date: "2026-12-01"
+  retries: 3
+  backoff_seconds: 1.0
+  page_size: 1000
+  expected_unit: Rs./Quintal
+
+target: modal_price
+horizons: [7, 14, 30]
+
+validation:
+  initial_train_days: 730
+  test_window_days: 30
+  step_days: 30
+
+conformal:
+  alpha: 0.2
+
+advice:
+  min_rise_pct: 3.0
+  min_fall_pct: -3.0
+  max_interval_width_pct: 25.0
+  storage_cost_pct_per_week: 0.5
+
+intelligence:
+  stale_days_threshold: 3
+  warning_stale_days: 1
+  road_detour_factor: 1.25
+  vehicles:
+    tractor_trolley:
+      capacity_quintals: 30.0
+      base_fee_inr: 300.0
+      per_km_rate_inr: 18.0
+    pickup_mini_truck:
+      capacity_quintals: 20.0
+      base_fee_inr: 400.0
+      per_km_rate_inr: 22.0
+    heavy_truck:
+      capacity_quintals: 100.0
+      base_fee_inr: 1200.0
+      per_km_rate_inr: 42.0
+  default_vehicle: pickup_mini_truck
+  costs:
+    loading_per_quintal: 15.0
+    unloading_per_quintal: 15.0
+    commission_pct: 1.0
+    other_per_quintal: 10.0
+  crops:
+    Onion:
+      perishability: medium
+      spoilage_rate_per_week: 0.015
+      storage_cost_per_quintal_per_week: 25.0
+      max_safe_holding_days: 45
+    Potato:
+      perishability: low
+      spoilage_rate_per_week: 0.010
+      storage_cost_per_quintal_per_week: 30.0
+      max_safe_holding_days: 60
+    Tomato:
+      perishability: high
+      spoilage_rate_per_week: 0.080
+      storage_cost_per_quintal_per_week: 40.0
+      max_safe_holding_days: 7
+  decision:
+    min_net_gain_pct: 3.0
+    max_downside_loss_pct: -3.0
+    max_interval_width_pct: 25.0
+    better_mandi_min_gain_pct: 2.0
+    min_observations_required: 30
+  alerts:
+    price_increase_pct: 8.0
+    price_decrease_pct: -6.0
+    better_mandi_net_gain_pct: 5.0
+    high_uncertainty_width_pct: 25.0
+    stale_days: 3
+    cooldown_hours: 24

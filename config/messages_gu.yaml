@@ -1,0 +1,79 @@
+# Message templates for FarmPrice Advisor (draft - requires native-speaker review)
+disclaimer:
+  en: "This is market guidance based on historical trends, not a price guarantee."
+  gu: "આ અગાઉના ભાવના આધારે માર્ગદર્શન છે, ભાવની ગેરંટી નથી."
+  hi: "यह पिछले भावों के आधार पर बाजार मार्गदर्शन है, मूल्य की गारंटी नहीं है।"
+
+templates:
+  wait:
+    high:
+      en: "{crop} at {market} (as of {data_date}): Prices may rise by ~{expected_change_pct:.1f}% over {horizon} days. Confidence: high. Consider waiting if storage is available."
+      gu: "{market} ખાતે {crop} ({data_date} મુજબ): {horizon} દિવસમાં ભાવ ~{expected_change_pct:.1f}% વધવાની શક્યતા છે. વિશ્વાસ: ઊંચો. સંગ્રહની સગવડ હોય તો રાહ જોવી."
+      hi: "{market} में {crop} ({data_date} तक): {horizon} दिनों में भाव ~{expected_change_pct:.1f}% बढ़ने की संभावना है। विश्वास: उच्च।"
+    medium:
+      en: "{crop} at {market} (as of {data_date}): Prices may rise by ~{expected_change_pct:.1f}% over {horizon} days. Confidence: medium."
+      gu: "{market} ખાતે {crop} ({data_date} મુજબ): {horizon} દિવસમાં ભાવ ~{expected_change_pct:.1f}% વધવાની શક્યતા છે. વિશ્વાસ: મધ્યમ."
+      hi: "{market} में {crop} ({data_date} तक): {horizon} दिनों में भाव ~{expected_change_pct:.1f}% बढ़ने की संभावना है। विश्वास: मध्यम।"
+  sell_soon:
+    high:
+      en: "{crop} at {market} (as of {data_date}): Prices may fall by ~{abs_change_pct:.1f}% over {horizon} days. Confidence: high. Consider selling soon."
+      gu: "{market} ખાતે {crop} ({data_date} મુજબ): {horizon} દિવસમાં ભાવ ~{abs_change_pct:.1f}% ઘટવાની શક્યતા છે. વિશ્વાસ: ઊંચો. જલ્દી વેચવાનું વિચારો."
+      hi: "{market} में {crop} ({data_date} तक): {horizon} दिनों में भाव ~{abs_change_pct:.1f}% गिरने की संभावना है। विश्वास: उच्च। जल्दी बेचने पर विचार करें।"
+    medium:
+      en: "{crop} at {market} (as of {data_date}): Prices may fall by ~{abs_change_pct:.1f}% over {horizon} days. Confidence: medium."
+      gu: "{market} ખાતે {crop} ({data_date} મુજબ): {horizon} દિવસમાં ભાવ ~{abs_change_pct:.1f}% ઘટવાની શક્યતા છે. વિશ્વાસ: મધ્યમ."
+      hi: "{market} में {crop} ({data_date} तक): {horizon} दिनों में भाव ~{abs_change_pct:.1f}% गिरने की संभावना है। विश्वास: मध्यम।"
+  no_clear_gain:
+    medium:
+      en: "{crop} at {market} (as of {data_date}): No clear price gain expected ({expected_change_pct:+.1f}% over {horizon} days)."
+      gu: "{market} ખાતે {crop} ({data_date} મુજબ): {horizon} દિવસમાં ભાવમાં સ્પષ્ટ વધારો દેખાતો નથી ({expected_change_pct:+.1f}%)."
+  low_confidence:
+    low:
+      en: "{crop} at {market} (as of {data_date}): Price uncertainty is high for the next {horizon} days. Sell based on your immediate cash and storage needs."
+      gu: "{market} ખાતે {crop} ({data_date} મુજબ): આગામી {horizon} દિવસ માટે ભાવની અનિશ્ચિતતા વધુ છે. તમારી જરૂરિયાત મુજબ નિર્ણય લો."
+
+decision_templates:
+  SELL_NOW:
+    en: "Recommend selling {crop} at {market} now. Expected net value: Rs.{current_net_value:.0f}/quintal. {reason}"
+    gu: "{market} ખાતે {crop} હાલમાં વેચવાની સલાહ છે. અંદાજિત ચોખ્ખો ભાવ: ₹{current_net_value:.0f}/ક્વિન્ટલ. {reason_gu}"
+  CONSIDER_WAITING:
+    en: "Consider waiting {horizon} days for {crop} at {market} if suitable storage is available. Expected incremental gain: Rs.{incremental_value:+.0f}/quintal (range Rs.{downside_value:+.0f} to Rs.{upside_value:+.0f})."
+    gu: "જો યોગ્ય સંગ્રહની સગવડ હોય તો {market} ખાતે {crop} માટે {horizon} દિવસ રાહ જોવાનું વિચારી શકાય. અંદાજિત વધારાનો ફાયદો: ₹{incremental_value:+.0f}/ક્વિન્ટલ."
+  CONSIDER_ANOTHER_MANDI:
+    en: "Consider selling {crop} at {alt_market} instead of {market}. Estimated net value is Rs.{alt_net_value:.0f}/quintal after transport and fees (gain of Rs.{alt_gain:+.0f}/quintal)."
+    gu: "{market} ને બદલે {alt_market} માં {crop} વેચવાનું વિચારો. ભાડું અને ખર્ચ બાદ કર્યા પછી અંદાજિત ચોખ્ખો ભાવ ₹{alt_net_value:.0f}/ક્વિન્ટલ છે (₹{alt_gain:+.0f}/ક્વિન્ટલ વધુ)."
+  NO_CLEAR_FINANCIAL_ADVANTAGE:
+    en: "No clear financial advantage to waiting {horizon} days for {crop} at {market}. Net gain after storage and spoilage is small (Rs.{incremental_value:+.0f}/quintal)."
+    gu: "{market} ખાતે {crop} માટે {horizon} દિવસ રાહ જોવામાં સ્પષ્ટ આર્થિક ફાયદો દેખાતો નથી. સંગ્રહ ખર્ચ અને બગાડ બાદ ફાયદો નહિવત છે (₹{incremental_value:+.0f}/ક્વિન્ટલ)."
+  LOW_CONFIDENCE:
+    en: "Forecast uncertainty is high for {crop} at {market} over {horizon} days. Decide based on your cash needs and storage."
+    gu: "{market} ખાતે {crop} માટે આગામી {horizon} દિવસમાં ભાવની અનિશ્ચિતતા વધુ છે. તમારી રોકડ જરૂરિયાત અને સંગ્રહ મુજબ નિર્ણય લો."
+  INSUFFICIENT_DATA:
+    en: "Insufficient up-to-date data to issue a reliable recommendation for {crop} at {market}."
+    gu: "{market} ખાતે {crop} માટે વિશ્વસનીય સલાહ આપવા પૂરતી તાજી માહિતી ઉપલબ્ધ નથી."
+
+alert_templates:
+  significant_price_increase:
+    en: "Price alert: {crop} at {market} rose by {change_pct:+.1f}% to Rs.{price:.0f}/quintal on {date}."
+    gu: "ભાવ ચેતવણી: {market} ખાતે {crop} નો ભાવ {date} ના રોજ {change_pct:+.1f}% વધીને ₹{price:.0f}/ક્વિન્ટલ થયો છે."
+  significant_price_decrease:
+    en: "Price drop alert: {crop} at {market} fell by {change_pct:.1f}% to Rs.{price:.0f}/quintal on {date}."
+    gu: "ભાવ ઘટાડાની ચેતવણી: {market} ખાતે {crop} નો ભાવ {date} ના રોજ {change_pct:.1f}% ઘટીને ₹{price:.0f}/ક્વિન્ટલ થયો છે."
+  better_nearby_mandi:
+    en: "Nearby mandi opportunity: {crop} at {alt_market} offers ~Rs.{net_gain:.0f}/quintal higher net value than {market} after transport."
+    gu: "નજીકના માર્કેટની તક: {market} કરતા {alt_market} માં ભાડા ખર્ચ બાદ કર્યા પછી {crop} નો ચોખ્ખો ભાવ ~₹{net_gain:.0f}/ક્વિન્ટલ વધુ મળી શકે છે."
+  forecast_deterioration:
+    en: "Forecast update: Expected {horizon}-day outlook for {crop} at {market} weakened to {change_pct:+.1f}%."
+    gu: "અંદાજ અપડેટ: {market} ખાતે {crop} નો {horizon} દિવસનો અંદાજ નબળો પડીને {change_pct:+.1f}% થયો છે."
+  high_forecast_uncertainty:
+    en: "Uncertainty notice: {horizon}-day forecast range for {crop} at {market} is wide ({width_pct:.1f}%)."
+    gu: "અનિશ્ચિતતા સૂચના: {market} ખાતે {crop} ના {horizon} દિવસના ભાવની રેન્જ ઘણી પહોળી ({width_pct:.1f}%) છે."
+  unusual_market_movement:
+    en: "Unusual price movement detected for {crop} at {market} on {date}: Rs.{price:.0f}/quintal ({deviation_pct:+.1f}% vs recent norm)."
+    gu: "{market} ખાતે {crop} ના ભાવમાં અસામાન્ય ફેરફાર ({date}): ₹{price:.0f}/ક્વિન્ટલ (સામાન્ય કરતા {deviation_pct:+.1f}%)."
+  stale_market_data:
+    en: "Data notice: Latest price for {crop} at {market} is {days_old} days old (last updated {date})."
+    gu: "માહિતી સૂચના: {market} ખાતે {crop} નો છેલ્લો ભાવ {days_old} દિવસ જૂનો છે ({date})."
+  recommendation_change:
+    en: "Recommendation changed for {crop} at {market}: {prev_action} -> {new_action}."
+    gu: "{market} ખાતે {crop} માટે સલાહ બદલાઈ છે: {prev_action_gu} -> {new_action_gu}."

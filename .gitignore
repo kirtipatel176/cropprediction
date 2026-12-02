@@ -1,0 +1,39 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv_ingest/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Data, models, and MLflow artifacts (never commit raw data or trained models)
+data/
+models/
+mlruns/
+*.parquet
+*.pkl
+*.joblib
+*.pt
+
+# Logs & caches
+.pytest_cache/
+.ruff_cache/
+*.log
+.DS_Store
+
+# Database files, backups, and frontend build artifacts
+*.db
+*.db-journal
+backups/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
